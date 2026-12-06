@@ -158,6 +158,7 @@
 <style>
 :root {
   --navy: #13324a; --green: #0f5a4a; --peach: #e0a96d; --mint: #8fd6b1; --on-mint: #0b1711;
+  --yellow: #ffd43b; --yellow-hi: #ffdd66;
   --ink: #1E2A23; --ink-2: #4A564F; --muted: #6A746D; --line: #DCD5C3; --paper: #F4F1E8; --soft: #ECE7D8; --card: #FFFDF8;
   --grad: radial-gradient(110% 60% at 90% 108%, rgba(224, 169, 109, .55), rgba(224, 169, 109, 0) 62%),
           linear-gradient(165deg, #13324a 0%, #10424a 52%, #0f5a4a 100%);
@@ -170,43 +171,39 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
 .nb { white-space: nowrap; }
-h2 { font-weight: 800; font-size: clamp(30px, 8.4vw, 46px); line-height: 1.04; letter-spacing: -.035em; }
-.lead { margin-top: 12px; font-size: 17px; line-height: 1.45; color: var(--ink-2); max-width: 36em; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 56px; padding: 0 26px;
-  border-radius: 16px; background: var(--mint); color: var(--on-mint); font-weight: 700; font-size: 17px;
-  text-decoration: none; box-shadow: 0 12px 30px rgba(143, 214, 177, .22); }
-.free { font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, .86); }
+h2 { font-weight: 800; font-size: clamp(32px, 8.8vw, 52px); line-height: 1.04; letter-spacing: -.035em; }
+.lead { margin-top: 12px; font-size: 18px; line-height: 1.45; color: var(--ink-2); max-width: 36em; }
+/* Кнопка действия – одна на экран, жёлтая: у жёлтого один смысл – «открыть бота» */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 60px; padding: 0 30px;
+  border-radius: 16px; background: var(--yellow); color: var(--navy); font-weight: 800; font-size: 18px; letter-spacing: -.01em;
+  text-decoration: none; box-shadow: 0 14px 34px rgba(255, 212, 59, .3), inset 0 -3px 0 rgba(0, 0, 0, .1);
+  transition: background .15s, transform .15s; }
+.btn:hover { background: var(--yellow-hi); transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+.free { font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, .78); }
 
-/* 1. Первый экран: завтрак и числа бота на нём */
+/* 1. Первый экран: заголовок, одна кнопка, чистая картинка */
 .hero { color: #fff; background: var(--grad); overflow: hidden; }
-.top { padding-top: 14px; padding-bottom: 12px; }
+.top { padding-top: 14px; padding-bottom: 6px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; text-decoration: none; }
 .brand img { width: 32px; height: 32px; border-radius: 9px; }
 .brand small { font-size: 14px; font-weight: 500; color: rgba(255, 255, 255, .7); }
-.hero-grid { display: grid; padding-bottom: 40px; }
-.photo { position: relative; margin: 0 -20px; aspect-ratio: 1080 / 1022; }
+.hero-grid { display: grid; gap: 32px; padding-top: 30px; padding-bottom: 44px; }
+h1 { font-weight: 800; font-size: clamp(38px, 10.4vw, 60px); line-height: 1.02; letter-spacing: -.04em; }
+h1 span { display: block; }
+.sub { margin-top: 18px; max-width: 20em; font-size: 19px; line-height: 1.4; color: rgba(255, 255, 255, .84); }
+.hero .cta { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 28px; }
+.hero .cta .btn { flex: 1 1 100%; }
+.photo { position: relative; aspect-ratio: 3 / 2; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, .32); }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
-.photo::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(19, 50, 74, .55) 0%, rgba(19, 50, 74, 0) 14%, rgba(16, 66, 74, 0) 82%, rgba(16, 66, 74, .5) 100%); }
-.dish { position: absolute; z-index: 2; padding: 5px 9px 6px; border-radius: 12px; color: var(--on-mint); line-height: 1.3;
+/* плашки на фото – что даёт каждая еда, как в первой версии; числа – по справочнику бота */
+.dish { position: absolute; z-index: 2; padding: 4px 7px 5px; border-radius: 10px; color: var(--on-mint); line-height: 1.25;
   background: rgba(255, 255, 255, .95); box-shadow: 0 8px 20px rgba(0, 0, 0, .28); }
-.dish .dn { font-size: 11px; font-weight: 700; color: #5b6660; white-space: nowrap; }
-.dish .nv { display: flex; align-items: baseline; gap: 5px; font-size: 12px; font-weight: 600; white-space: nowrap; }
-.dish .nv b { font-size: 16px; letter-spacing: -.03em; color: var(--green); min-width: 36px; }
-.cocoa { top: 3%; left: 2.5%; }
-.egg { top: 63%; right: 2.5%; }
-.sand { bottom: 3%; left: 2.5%; }
-.hero-text { display: flex; flex-direction: column; padding-top: 22px; }
-h1 { font-weight: 800; font-size: clamp(42px, 11.4vw, 72px); line-height: .98; letter-spacing: -.045em; }
-h1 span { display: block; white-space: nowrap; color: var(--mint); }
-.count { margin-top: 12px; font-size: 17px; line-height: 1.38; color: rgba(255, 255, 255, .84); }
-.hero .cta { order: 3; display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; margin-top: 22px; }
-.usp { order: 4; list-style: none; display: grid; gap: 10px; margin-top: 24px; }
-.usp li { display: flex; align-items: flex-start; gap: 12px; padding: 12px 14px 13px; border-radius: 16px; font-size: 15.5px;
-  line-height: 1.38; color: rgba(255, 255, 255, .74); background: rgba(255, 255, 255, .06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .16); }
-.usp i { flex: none; width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; font-style: normal;
-  font-size: 17px; background: rgba(143, 214, 177, .18); }
-.usp b { color: #fff; font-weight: 700; }
+.dish .dn { font-size: 10px; font-weight: 700; color: #5b6660; white-space: nowrap; }
+/* строка состава под названием – как «🧾 состав» под составным блюдом в карточке бота */
+.dish .dc { font-size: 9px; font-weight: 600; color: #7b857f; white-space: nowrap; }
+.dish .nv { display: flex; align-items: baseline; gap: 4px; font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+.dish .nv b { font-size: 14px; letter-spacing: -.03em; color: var(--green); min-width: 30px; }
 
 /* общие секции */
 .sec { padding: 64px 0; }
@@ -214,58 +211,83 @@ h1 span { display: block; white-space: nowrap; color: var(--mint); }
 .center { text-align: center; }
 .center .lead { margin-left: auto; margin-right: auto; }
 
-/* 2. Так это выглядит в Telegram: телефон с тем же завтраком */
-.stage { position: relative; text-align: left; margin-top: 28px; padding: 64px 12px 40px; border-radius: 28px; background: var(--grad);
-  display: flex; justify-content: center; }
-.phone { position: relative; width: 300px; border-radius: 46px; padding: 9px; background: #05080b; color: #fff;
-  box-shadow: 0 0 0 1.5px #2b343e, 0 30px 60px rgba(0, 0, 0, .45); }
-.phone::before { content: ""; position: absolute; top: 18px; left: 50%; width: 84px; height: 24px; margin-left: -42px;
-  border-radius: 14px; background: #000; z-index: 2; }
-.screen { border-radius: 38px; background: #0e1621; }
-.tg { display: flex; align-items: center; gap: 10px; padding: 50px 14px 10px; border-radius: 38px 38px 0 0; background: #17212b; }
-.tg img { width: 34px; height: 34px; border-radius: 50%; }
-.tg b { display: block; font-size: 14px; line-height: 1.15; }
-.tg span { font-size: 12px; color: #7d8e9e; }
-.chat { display: grid; gap: 8px; padding: 12px 10px 18px; font-size: 12.8px; line-height: 1.4; }
+/* 2. Так это выглядит в Telegram: телефон прямо на светлом фоне, без градиента */
+.stage { position: relative; display: flex; justify-content: center; margin-top: 16px; padding: 74px 0 12px; text-align: left; }
+.phone { position: relative; width: 304px; padding: 10px; border-radius: 52px; color: #fff;
+  background: linear-gradient(150deg, #4a4e55 0%, #1b1d21 18%, #0b0c0e 50%, #1b1d21 82%, #42464c 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1), 0 2px 3px rgba(0, 0, 0, .18),
+              0 26px 40px -18px rgba(19, 50, 74, .5), 0 60px 100px -40px rgba(19, 50, 74, .55); }
+.phone::before { content: ""; position: absolute; top: 21px; left: 50%; width: 88px; height: 26px; margin-left: -44px;
+  border-radius: 14px; background: #000; z-index: 3; }
+.phone::after { content: ""; position: absolute; left: -3px; top: 150px; width: 3px; height: 46px; border-radius: 2px 0 0 2px;
+  background: #2b2e33; box-shadow: 0 60px 0 #2b2e33; }
+.pwr { position: absolute; right: -3px; top: 186px; width: 3px; height: 76px; border-radius: 0 2px 2px 0; background: #2b2e33; }
+.screen { position: relative; border-radius: 42px; background: #0e1621; }
+.screen::after { content: ""; position: absolute; bottom: 8px; left: 50%; width: 108px; height: 4px; margin-left: -54px;
+  border-radius: 3px; background: rgba(255, 255, 255, .78); }
+.status { position: absolute; z-index: 2; top: 15px; left: 0; right: 0; display: flex; justify-content: space-between;
+  align-items: center; padding: 0 22px 0 30px; font-size: 13.5px; font-weight: 600; letter-spacing: -.01em; }
+.status .ic { display: flex; align-items: center; gap: 5px; }
+.status svg { display: block; }
+.tg { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 50px 12px 9px;
+  border-radius: 42px 42px 0 0; background: #17212b; box-shadow: 0 1px 0 rgba(0, 0, 0, .35); }
+.tg .back { display: flex; align-items: center; gap: 3px; font-size: 14px; color: #6ab3f3; }
+.tg .who { text-align: center; line-height: 1.15; }
+.tg .who b { display: block; font-size: 14.5px; }
+.tg .who span { font-size: 12px; color: #7d8e9e; }
+.tg img { justify-self: end; width: 34px; height: 34px; border-radius: 50%; }
+.chat { display: grid; gap: 8px; padding: 12px 10px 14px; font-size: 12.8px; line-height: 1.4; }
 .msg { max-width: 88%; padding: 7px 10px 6px; border-radius: 15px; }
 .msg.out { justify-self: end; background: #2b5278; border-bottom-right-radius: 5px; }
 .msg.in { justify-self: start; max-width: 96%; background: #182533; border-bottom-left-radius: 5px; }
 .msg p + p { margin-top: 7px; }
 .msg time { float: right; margin: 5px 0 0 8px; font-size: 10.5px; color: #8fa6bd; }
+.input { display: flex; align-items: center; gap: 9px; padding: 8px 11px 26px; border-radius: 0 0 42px 42px;
+  background: #17212b; color: #7d8e9e; }
+.input svg { flex: none; display: block; }
+.input .field { flex: 1; height: 32px; display: flex; align-items: center; padding: 0 12px; border-radius: 16px;
+  background: #0e1621; font-size: 13.5px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06); }
 .hl { position: relative; display: block; margin: 0 -6px; padding: 2px 6px; border-radius: 8px; box-shadow: 0 0 0 2px var(--mint); }
 .cb { display: inline-block; width: 79px; height: 7px; margin-right: 5px;
   background: linear-gradient(90deg, var(--mint) calc(var(--n) * 8px), rgba(255, 255, 255, .22) 0);
   -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px);
           mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 8px); }
-.stk { width: 138px; padding: 9px 12px 10px; border-radius: 16px; color: var(--ink); background: #fff; line-height: 1.2;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, .3); }
-.stk b { display: block; font-size: 23px; letter-spacing: -.03em; color: var(--green); }
-.stk span { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; color: #33463c; }
-.stk-top { position: absolute; z-index: 3; top: 22px; left: 50%; display: flex; gap: 12px; transform: translateX(-50%); }
+.stk { width: 140px; padding: 10px 12px 11px; border-radius: 16px; color: #fff; background: var(--navy); line-height: 1.2;
+  box-shadow: 0 14px 30px rgba(19, 50, 74, .28); }
+.stk b { display: block; font-size: 24px; letter-spacing: -.03em; color: var(--mint); }
+.stk span { display: block; margin-top: 3px; font-size: 12.5px; font-weight: 600; color: rgba(255, 255, 255, .86); }
+.stk-top { position: absolute; z-index: 4; top: 0; left: 50%; display: flex; gap: 12px; transform: translateX(-50%); }
 .stk-top .stk:first-child { transform: rotate(-2.5deg); }
 .stk-top .stk:last-child { transform: rotate(2.5deg) translateY(8px); }
 .hl .stk { display: none; }
 
-/* 3. Как это работает: путь человека */
-.flow { list-style: none; display: grid; margin-top: 28px; }
-.bubble { max-width: 94%; margin-left: auto; padding: 11px 14px; border-radius: 20px 20px 6px 20px; background: #DDF5E4;
-  font-size: 16px; line-height: 1.38; box-shadow: 0 1px 0 rgba(0, 0, 0, .06); }
-.bubble small { display: block; margin-bottom: 3px; font-size: 12px; font-weight: 700; letter-spacing: .02em;
-  text-transform: uppercase; color: #3f7d5a; }
-.step { display: flex; align-items: center; gap: 8px; height: 50px; padding-left: 22px; font-size: 14px; font-weight: 700; color: var(--green); }
-.step svg { flex: none; }
-.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; }
-.chips li { padding: 7px 11px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); font-size: 14.5px; line-height: 1.2; }
+/* 3. Как это работает: три шага, крупно, без подписей внутри примеров */
+.flow { list-style: none; display: grid; gap: 22px; margin-top: 32px; }
+.flow > li { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.flow > li > * { position: relative; z-index: 1; }
+/* номер шага – большой и едва видный, за примером: фон не спорит с содержанием */
+.flow > li::before { content: attr(data-n); position: absolute; z-index: 0; top: -34px; right: -4px; font-size: 190px;
+  font-weight: 800; line-height: 1; letter-spacing: -.06em; color: rgba(15, 90, 74, .075); pointer-events: none; }
+/* стрелка к следующему шагу: на телефоне вниз, на компьютере вправо */
+.flow > li + li::after { content: ""; position: absolute; z-index: 1; top: -20px; left: 50%; width: 14px; height: 14px;
+  margin-left: -7px; border-right: 3px solid var(--green); border-bottom: 3px solid var(--green); transform: rotate(45deg); opacity: .55; }
+.flow > li + li { padding-top: 26px; }
+/* заголовок шага – в одну строку на любом экране: размер идёт от ширины */
+.flow h3 { font-size: clamp(18px, 5.6vw, 22px); line-height: 1.2; letter-spacing: -.02em; white-space: nowrap; }
+.bubble { align-self: stretch; padding: 14px 18px; border-radius: 22px 22px 6px 22px; background: #DDF5E4;
+  font-size: 18px; line-height: 1.4; box-shadow: 0 1px 0 rgba(0, 0, 0, .06); }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips li { padding: 9px 13px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); font-size: 16px; line-height: 1.2; }
 .chips b { color: var(--green); white-space: nowrap; }
-.result { padding: 14px 16px 15px; border-radius: 20px; background: var(--navy); color: #fff; }
-.kcal { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; font-size: 15px; color: rgba(255, 255, 255, .72); }
-.kcal b { font-size: 24px; letter-spacing: -.02em; color: #fff; }
-.bar { display: grid; grid-template-columns: 74px 1fr 44px; align-items: center; gap: 10px; margin-top: 9px; font-size: 15px; }
-.bar i { height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--mint) calc(var(--p) * 1%), rgba(255, 255, 255, .16) 0); }
+.result { align-self: stretch; padding: 18px 20px; border-radius: 22px; background: var(--navy); color: #fff; }
+.kcal { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; font-size: 16px; color: rgba(255, 255, 255, .72); }
+.kcal b { font-size: 30px; letter-spacing: -.02em; color: #fff; }
+.bar { display: grid; grid-template-columns: 82px 1fr 48px; align-items: center; gap: 12px; margin-top: 12px; font-size: 16.5px; }
+.bar i { height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--mint) calc(var(--p) * 1%), rgba(255, 255, 255, .16) 0); }
 .bar b { text-align: right; color: var(--mint); }
-.shop { margin-top: 12px; padding-top: 11px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: 14.5px; color: var(--mint); }
+.shop { margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, .14); font-size: 16px; color: var(--mint); }
 
-/* 4. Что ещё видно: три картинки одной высоты, подписи на одном уровне */
+/* 4. Что ещё видно – как в первой версии */
 .views { display: grid; gap: 14px; margin-top: 28px; }
 .view { display: flex; flex-direction: column; border-radius: 22px; background: #F4F1E9; box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
 .vi { aspect-ratio: 1080 / 900; }
@@ -277,79 +299,88 @@ h1 span { display: block; white-space: nowrap; color: var(--mint); }
   box-shadow: inset 0 0 0 1px var(--line); font-size: 14.5px; line-height: 1.35; }
 .also i { font-style: normal; font-size: 18px; line-height: 1.2; }
 
-/* 5. Вопросы */
-.faq { display: grid; gap: 10px; margin-top: 28px; }
-.qa { padding: 16px 18px 17px; border-radius: 18px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
-.qa h3 { font-size: 17px; line-height: 1.3; }
-.qa p { margin-top: 6px; font-size: 15.5px; line-height: 1.5; color: var(--ink-2); }
+/* 5. Вопросы: крупный вопрос, ответ – по плюсику */
+.narrow { max-width: 880px; }
+.faq { display: grid; gap: 10px; margin-top: 30px; }
+.qa { border-radius: 18px; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.qa summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 19px 18px 19px 22px;
+  font-size: 19px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; cursor: pointer; list-style: none; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: ""; flex: none; width: 34px; height: 34px; border-radius: 50%; transition: transform .2s;
+  background: linear-gradient(var(--navy), var(--navy)) center / 14px 2.4px no-repeat,
+              linear-gradient(var(--navy), var(--navy)) center / 2.4px 14px no-repeat, var(--soft); }
+.qa[open] summary::after { transform: rotate(45deg); }
+.qa p { padding: 0 22px 20px; font-size: 17px; line-height: 1.55; color: var(--ink-2); }
 .qa a { color: var(--green); }
 
-/* 6. Низ: ещё раз главное и кнопка */
+/* 6. Низ: ещё раз главное и та же жёлтая кнопка */
 .final { padding: 64px 0 60px; color: #fff; background: var(--grad); text-align: center; }
 .final .lead { margin: 12px auto 0; color: rgba(255, 255, 255, .84); }
 .pills { list-style: none; display: grid; gap: 8px; max-width: 330px; margin: 22px auto 0; }
 .pills li { padding: 8px 13px; border-radius: 999px; font-size: 14.5px; font-weight: 600; background: rgba(255, 255, 255, .08);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .18); }
-.final .cta { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 26px; }
-.hint { margin-top: 10px; font-size: 14px; color: rgba(255, 255, 255, .7); }
+.final .cta { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 28px; }
+.hint { margin-top: 12px; font-size: 14px; color: rgba(255, 255, 255, .7); }
 .example { margin-top: 18px; font-size: 15px; color: rgba(255, 255, 255, .75); }
 .example span { display: inline-block; margin: 6px 0 0 6px; padding: 9px 14px; border-radius: 18px 18px 6px 18px;
   background: #2b5278; color: #fff; font-size: 16px; }
-.foot { padding: 46px 0 34px; font-size: 14.5px; line-height: 1.45; color: rgba(255, 255, 255, .72); background: #0d2433; }
+
+/* подвал: одна строка ссылок и одна строка о главном */
+.foot { padding: 34px 0 30px; font-size: 14.5px; color: rgba(255, 255, 255, .7); background: #0d2433; }
 .foot a { color: #fff; text-decoration: none; }
-.foot-grid { display: grid; gap: 30px; }
-.foot-brand p { margin-top: 12px; max-width: 30em; }
-.foot .foot-bot { display: inline-block; margin-top: 12px; font-weight: 700; color: var(--mint); }
-.foot h3 { margin-bottom: 12px; font-size: 12.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: rgba(255, 255, 255, .5); }
-.social { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 360px; }
-.social a { display: block; text-align: center; padding: 8px 6px; border-radius: 999px; font-weight: 600; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .24); }
-.docs { list-style: none; display: grid; gap: 9px; }
-.docs a { text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .3); text-underline-offset: 3px; }
-.foot-bottom { margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 13px; color: rgba(255, 255, 255, .55); }
-.foot-bottom p + p { margin-top: 6px; }
-.foot-bottom b { color: rgba(255, 255, 255, .82); }
+.foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; }
+.links { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; font-weight: 600; }
+.links a, .foot-nav a { color: rgba(255, 255, 255, .86); font-weight: 600; }
+.foot-nav { display: grid; gap: 10px; }
+.foot-nav p { display: grid; grid-template-columns: 72px 1fr; align-items: baseline; }
+.foot-nav p > span { font-size: 13px; color: rgba(255, 255, 255, .5); }
+.foot-nav .ln { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.foot .foot-bottom { margin-top: 30px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 13px;
+  line-height: 1.5; color: rgba(255, 255, 255, .55); }
+.foot-bottom p + p { margin-top: 8px; }
+.foot-bottom a { color: rgba(255, 255, 255, .8); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .3);
+  text-underline-offset: 3px; }
 
 @media (min-width: 900px) {
   .wrap { padding: 0 32px; }
-  .top { padding-top: 24px; padding-bottom: 6px; }
-  .hero-grid { grid-template-columns: 1fr 1.02fr; gap: 56px; align-items: center; padding: 26px 0 76px; }
-  .photo { order: 2; margin: 0; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 60px rgba(0, 0, 0, .35); }
-  .hero-text { order: 1; padding-top: 0; }
-  h1 { font-size: 66px; }
-  .count { margin-top: 16px; font-size: 19px; }
-  .usp { order: 3; margin-top: 26px; }
-  .usp li { font-size: 16px; }
-  .hero .cta { order: 4; margin-top: 28px; }
-  .dish { padding: 10px 14px 11px; border-radius: 16px; line-height: 1.4; }
-  .dish .dn { font-size: 13px; } .dish .nv { font-size: 15px; } .dish .nv b { font-size: 25px; min-width: 58px; }
-  .cocoa { top: 3%; left: 3%; } .egg { top: 64%; right: 3%; } .sand { bottom: 3%; left: 3%; }
+  .top { padding-top: 24px; }
+  .hero-grid { grid-template-columns: .95fr 1.05fr; gap: 56px; align-items: center; padding-top: 44px; padding-bottom: 92px; }
+  h1 { font-size: 60px; }
+  .photo { border-radius: 28px; }
+  .dish { padding: 8px 12px 9px; border-radius: 15px; line-height: 1.35; }
+  .dish .dn { font-size: 12.5px; } .dish .dc { font-size: 11.5px; } .dish .nv { font-size: 14px; gap: 5px; }
+  .dish .nv b { font-size: 22px; min-width: 50px; }
+  .sub { margin-top: 22px; font-size: 22px; }
+  .hero .cta { margin-top: 38px; }
+  .hero .cta .btn { flex: none; }
+  .btn { height: 64px; padding: 0 36px; font-size: 19px; }
   .sec { padding: 96px 0; }
-  .lead { font-size: 19px; }
-  .stage { padding: 56px 12px 52px; }
-  .phone { width: 340px; }
+  .lead { font-size: 20px; }
+  .stage { padding: 44px 0 12px; }
+  .phone { width: 344px; }
   .chat { font-size: 14px; }
   .cb { width: 89px; height: 8px; background: linear-gradient(90deg, var(--mint) calc(var(--n) * 9px), rgba(255, 255, 255, .22) 0);
     -webkit-mask: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 9px);
             mask: repeating-linear-gradient(90deg, #000 0 7px, transparent 7px 9px); }
   .stk-top { display: none; }
-  .hl .stk { display: block; position: absolute; top: 50%; width: 156px; }
-  .hl .stk b { font-size: 26px; } .hl .stk span { font-size: 13px; }
-  .stk.l { right: calc(100% + 40px); transform: translateY(-50%) rotate(-2deg); }
-  .stk.r { left: calc(100% + 40px); transform: translateY(-50%) rotate(2deg); }
-  .stk::after { content: ""; position: absolute; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: #fff;
+  .hl .stk { display: block; position: absolute; top: 50%; width: 160px; }
+  .hl .stk b { font-size: 27px; } .hl .stk span { font-size: 13px; }
+  .stk.l { right: calc(100% + 44px); transform: translateY(-50%) rotate(-2deg); }
+  .stk.r { left: calc(100% + 44px); transform: translateY(-50%) rotate(2deg); }
+  .stk::after { content: ""; position: absolute; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: var(--navy);
     transform: rotate(45deg); border-radius: 2px; }
   .stk.l::after { right: -5px; } .stk.r::after { left: -5px; }
-  .flow { grid-template-columns: 1fr 1fr 1fr; gap: 0 36px; align-items: start; }
-  .flow > li { display: flex; flex-direction: column; }
-  .flow .bubble { max-width: none; margin: 50px 0 0; }
-  .step { padding-left: 0; }
-  .flow .step svg { transform: rotate(-90deg); }
+  .flow { grid-template-columns: repeat(3, 1fr); gap: 0 64px; align-items: start; }
+  .flow > li + li { padding-top: 0; }
+  .flow > li + li::after { top: 118px; left: -39px; margin-left: 0; transform: rotate(-45deg); }
+  .flow > li::before { top: -46px; font-size: 220px; }
+  .flow h3 { font-size: clamp(16px, 1.75vw, 22px); }
   .views { grid-template-columns: repeat(3, 1fr); gap: 18px; }
   .also { grid-template-columns: repeat(3, 1fr); }
-  .faq { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .qa summary { padding: 24px 24px 24px 28px; font-size: 22px; }
+  .qa p { padding: 0 28px 24px; font-size: 18px; }
   .final { padding: 96px 0 90px; }
   .pills { display: flex; justify-content: center; max-width: none; }
-  .foot-grid { grid-template-columns: 1.3fr 1fr 1fr; gap: 48px; }
 }
 </style>
 </head>
@@ -357,29 +388,20 @@ h1 span { display: block; white-space: nowrap; color: var(--mint); }
 <header class="hero">
   <div class="wrap top"><a class="brand" href="./"><img src="img/logo-120.webp" width="32" height="32" alt=""><span>Ну тритон <small>· бот в Telegram</small></span></a></div>
   <div class="wrap hero-grid">
-    <figure class="photo">
-      <img src="img/zavtrak.webp" width="1080" height="1022" fetchpriority="high"
-        alt="Завтрак: два бутерброда с сёмгой и сливочным сыром, яйцо в подставке и кружка какао. На снимке – что посчитал бот: какао на молоке – 180 ккал, 28% нормы кальция и 14% магния; яйцо – 78 ккал, 16% витамина A; бутерброды с сёмгой – 370 ккал, 83% витамина B12 и 54% омега-3.">
-      <div class="dish cocoa" aria-hidden="true"><p class="dn">Какао на&nbsp;молоке · 180&nbsp;ккал</p>
-        <p class="nv"><b>28%</b>кальция</p><p class="nv"><b>14%</b>магния</p></div>
-      <div class="dish egg" aria-hidden="true"><p class="dn">Яйцо · 78&nbsp;ккал</p>
-        <p class="nv"><b>16%</b>витамина A</p></div>
-      <div class="dish sand" aria-hidden="true"><p class="dn">Бутерброды с&nbsp;сёмгой · 370&nbsp;ккал</p>
-        <p class="nv"><b>83%</b>витамина B12</p><p class="nv"><b>54%</b>омега-3</p></div>
-    </figure>
     <div class="hero-text">
-      <h1>Что в&nbsp;еде, <span>кроме калорий</span></h1>
-      <p class="count">Калории и&nbsp;БЖУ, а&nbsp;ещё 13&nbsp;витаминов, 11&nbsp;минералов и&nbsp;омега-3</p>
-      <ul class="usp">
-        <li><i aria-hidden="true">🛒</i><span><b>Подскажет, что съесть и&nbsp;что купить,</b> чтобы добрать то, чего за&nbsp;день мало</span></li>
-        <li><i aria-hidden="true">🛡</i><span><b>Официальные нормы на&nbsp;основе ВОЗ.</b> ИИ разбирает еду, а&nbsp;проценты считает&nbsp;код</span></li>
-        <li><i aria-hidden="true">🎙</i><span><b>Весь день&nbsp;– одним голосовым.</b> Можно фото или текстом. Без взвешиваний и&nbsp;поиска продуктов&nbsp;– бот разложит сам</span></li>
-      </ul>
+      <h1>Дневник питания, <span>который видит витамины</span></h1>
+      <p class="sub">Напиши, надиктуй или сфоткай&nbsp;– бот покажет витамины, минералы и&nbsp;калории</p>
       <div class="cta">
         <a class="btn" data-bot href="https://t.me/nu_triton_bot?start=site"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.7 3.4 2.9 10.3c-1.2.5-1.2 1.2-.2 1.5l4.6 1.4 1.8 5.4c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.2-2.2 4.6 3.4c.8.5 1.5.2 1.7-.8l3-14.2c.3-1.2-.5-1.8-1.6-1.3ZM8.1 13.1l9.9-6.2c.5-.3.9-.1.6.2l-8.5 7.7-.3 3.6-1.7-5.3Z"/></svg>Открыть в&nbsp;Telegram</a>
-        <span class="free">🎁 Пока бесплатно</span>
       </div>
     </div>
+    <figure class="photo">
+      <img src="img/hero-7.webp" width="1200" height="800" fetchpriority="high" alt="Доска с завтраком на коленях: яичница на тосте с рукколой, сёмга, сыры бри, дорблю и гауда, рикотта. На снимке – что даёт каждая еда: сёмга – 124% нормы витамина B12 и 33% витамина D, сыры – 32% кальция, рикотта – 12% кальция, яичница – 16% витамина A">
+      <div class="dish" style="top:1.5%;right:0.5%" aria-hidden="true"><p class="dn">Рикотта · 90&nbsp;ккал</p><p class="nv"><b>12%</b>кальция</p></div>
+      <div class="dish" style="top:36%;left:0.5%" aria-hidden="true"><p class="dn">Сыры · 226&nbsp;ккал</p><p class="dc">бри, дорблю, гауда</p><p class="nv"><b>32%</b>кальция</p></div>
+      <div class="dish" style="bottom:2%;right:0.5%" aria-hidden="true"><p class="dn">Сёмга · 140&nbsp;ккал</p><p class="nv"><b>124%</b>витамина B12</p><p class="nv"><b>33%</b>витамина D</p></div>
+      <div class="dish" style="bottom:2%;left:1%" aria-hidden="true"><p class="dn">Яичница · 180&nbsp;ккал</p><p class="dc">на тосте, с&nbsp;рукколой</p><p class="nv"><b>16%</b>витамина A</p></div>
+    </figure>
   </div>
 </header>
 
@@ -390,8 +412,9 @@ h1 span { display: block; white-space: nowrap; color: var(--mint); }
       <p class="lead">Пишешь как другу&nbsp;– бот отвечает карточкой: продукты с&nbsp;граммами, калории и&nbsp;всё, что кроме них.</p>
       <div class="stage">
         <div class="stk-top" aria-hidden="true"><p class="stk"><b>370&nbsp;ккал</b><span>и&nbsp;19&nbsp;г белка</span></p><p class="stk"><b>83%</b><span>нормы B12 за&nbsp;завтрак</span></p></div>
-        <div class="phone"><div class="screen">
-          <div class="tg"><img src="img/logo-120.webp" width="34" height="34" alt=""><div><b>Ну тритон</b><span>бот</span></div></div>
+        <div class="phone"><i class="pwr" aria-hidden="true"></i><div class="screen">
+          <div class="status" aria-hidden="true"><span>9:05</span><span class="ic"><svg width="17" height="11" viewBox="0 0 17 11"><rect y="7" width="3" height="4" rx="1" fill="#fff"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#fff"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#fff"/><rect x="13.5" width="3" height="11" rx="1" fill="#fff"/></svg><svg width="15" height="11" viewBox="0 0 15 11"><path fill="#fff" d="M7.5 2.1c2.2 0 4.2.8 5.7 2.2l1.2-1.2A9.9 9.9 0 0 0 7.5.4C4.8.4 2.4 1.4.6 3.1l1.2 1.2c1.5-1.4 3.5-2.2 5.7-2.2Zm0 3.4c1.3 0 2.5.5 3.4 1.3l1.2-1.2a6.6 6.6 0 0 0-4.6-1.9c-1.8 0-3.4.7-4.6 1.9l1.2 1.2c.9-.8 2.1-1.3 3.4-1.3Zm0 3.3c-.5 0-.9.2-1.2.5l1.2 1.3 1.2-1.3c-.3-.3-.7-.5-1.2-.5Z"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="#fff"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4Z" fill="#fff" fill-opacity=".45"/></svg></span></div>
+          <div class="tg"><span class="back" aria-hidden="true"><svg width="11" height="18" viewBox="0 0 11 18"><path d="M9 2 2 9l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Чаты</span><div class="who"><b>Ну тритон</b><span>бот</span></div><img src="img/logo-120.webp" width="34" height="34" alt=""></div>
           <div class="chat">
             <p class="msg out">на завтрак два бутерброда с&nbsp;сёмгой и&nbsp;сливочным сыром<time>09:05</time></p>
             <div class="msg in">
@@ -404,6 +427,7 @@ h1 span { display: block; white-space: nowrap; color: var(--mint); }
               <p>Завтрак дал больше половины дневной нормы витамина B12&nbsp;– заметная доля для одного приёма.<time>09:05</time></p>
             </div>
           </div>
+          <div class="input" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M16.5 6.5 8.4 14.6a2 2 0 0 0 2.8 2.8l8.1-8.1a4 4 0 0 0-5.7-5.7l-8.3 8.3a6 6 0 0 0 8.5 8.5l6.4-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="field">Сообщение</span><svg width="20" height="22" viewBox="0 0 20 24"><rect x="6" y="1.5" width="8" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 11a7.5 7.5 0 0 0 15 0M10 18.5V22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
         </div></div>
       </div>
     </div>
@@ -412,26 +436,26 @@ h1 span { display: block; white-space: nowrap; color: var(--mint); }
   <section class="sec soft" aria-labelledby="how">
     <div class="wrap">
       <h2 id="how">Как это работает</h2>
-      <p class="lead">Одна фраза&nbsp;– и&nbsp;бот разложит еду по&nbsp;граммам и&nbsp;витаминам.</p>
       <ol class="flow">
-        <li>
-          <p class="bubble"><small>Пишешь или говоришь</small>на завтрак овсянка 250&nbsp;г на&nbsp;молоке с&nbsp;бананом, горстью кешью и&nbsp;грецких орехов и&nbsp;ложкой мёда</p>
+        <li data-n="1">
+          <h3>Пишешь, фоткаешь, говоришь</h3>
+          <p class="bubble">на завтрак овсянка 250&nbsp;г на&nbsp;молоке с&nbsp;бананом, орехами и&nbsp;мёдом</p>
         </li>
-        <li>
-          <p class="step"><svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true"><path d="M4 2c9 6 11 14 7 24m0 0-5-5m5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Бот разложил по&nbsp;продуктам</p>
+        <li data-n="2">
+          <h3>Бот разложил по&nbsp;продуктам</h3>
           <ul class="chips">
             <li>Овсянка на&nbsp;молоке <b>250&nbsp;г</b></li><li>Молоко <b>100&nbsp;мл</b></li><li>Банан <b>100&nbsp;г</b></li>
             <li>Кешью <b>15&nbsp;г</b></li><li>Грецкие орехи <b>15&nbsp;г</b></li><li>Мёд <b>20&nbsp;г</b></li>
           </ul>
         </li>
-        <li>
-          <p class="step"><svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true"><path d="M4 2c9 6 11 14 7 24m0 0-5-5m5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>И&nbsp;посчитал, что внутри</p>
+        <li data-n="3">
+          <h3>И&nbsp;посчитал, что внутри</h3>
           <div class="result">
             <p class="kcal"><b>558&nbsp;ккал</b>Б&nbsp;17 · Ж&nbsp;20 · У&nbsp;78&nbsp;г</p>
             <p class="bar"><span>Омега-3</span><i style="--p:54"></i><b>54%</b></p>
             <p class="bar"><span>Магний</span><i style="--p:31"></i><b>31%</b></p>
             <p class="bar"><span>Калий</span><i style="--p:18"></i><b>18%</b></p>
-            <p class="shop">🛒 А&nbsp;потом подскажет, что съесть и&nbsp;что купить, чтобы добрать</p>
+            <p class="shop">🛒 А&nbsp;потом подскажет, что съесть и&nbsp;что&nbsp;купить</p>
           </div>
         </li>
       </ol>
@@ -444,17 +468,17 @@ h1 span { display: block; white-space: nowrap; color: var(--mint); }
       <p class="lead">Всё по&nbsp;кнопке, когда захочется.</p>
       <div class="views">
         <figure class="view">
-          <div class="vi"><img src="img/race-light.webp" width="1080" height="900" loading="lazy" decoding="async"
+          <div class="vi"><img src="img/race-light.webp" width="1080" height="900" decoding="async"
             alt="Как набирался день: полоски нутриентов после ужина – B12 145%, омега-3 128%, витамин C 123%, магний и витамин D по 88%, калий 84%, фолат 76%, железо 50%"></div>
           <figcaption><b>Как набирался день&nbsp;– гонкой</b>Полоски растут приём за&nbsp;приёмом</figcaption>
         </figure>
         <figure class="view">
-          <div class="vi"><img src="img/pond.webp" width="1080" height="900" loading="lazy" decoding="async"
+          <div class="vi"><img src="img/pond.webp" width="1080" height="900" decoding="async"
             alt="Магний по дням прудом: в дни, когда норма набрана, кувшинка расцветает над водой"></div>
           <figcaption><b>Нутриент по&nbsp;дням&nbsp;– прудом</b>Кувшинка расцвела&nbsp;– норма набрана</figcaption>
         </figure>
         <figure class="view">
-          <div class="vi"><img src="img/month.webp" width="1080" height="900" loading="lazy" decoding="async"
+          <div class="vi"><img src="img/month.webp" width="1080" height="900" decoding="async"
             alt="Картинка «Твой октябрь»: календарь дней с записями, лучший день и рекорды месяца"></div>
           <figcaption><b>Месяц&nbsp;– одной картинкой</b>Дни с&nbsp;записями и&nbsp;рекорды</figcaption>
         </figure>
@@ -471,41 +495,25 @@ h1 span { display: block; white-space: nowrap; color: var(--mint); }
   </section>
 
   <section class="sec soft" aria-labelledby="faq">
-    <div class="wrap">
+    <div class="wrap narrow">
       <h2 id="faq">Вопросы и&nbsp;ответы</h2>
       <div class="faq">
-      <div class="qa">
-        <h3>Как узнать, сколько витаминов и минералов в еде?</h3>
-        <p>Написать боту @nu_triton_bot в Telegram, что было на тарелке, – он покажет витамины и минералы в процентах от дневной нормы. Всего 25 нутриентов: 11 минералов, 13 витаминов и омега-3.</p>
-      </div>
-      <div class="qa" id="normy">
-        <h3>По каким нормам считает бот?</h3>
-        <p>По официальным нормам 2021 года – <a href="https://legalacts.ru/doc/mr-2310253-21-231-gigiena-gigiena-pitanija-ratsionalnoe-pitanie-normy/" rel="noopener">МР 2.3.1.0253-21</a>; они опираются на рекомендации ВОЗ и ФАО и учитывают пол и вес. Проценты считает код, а не нейросеть: одна и та же еда всегда даёт один процент.</p>
-      </div>
-      <div class="qa">
-        <h3>Насколько точные цифры?</h3>
-        <p>Это оценка. Простые продукты бот считает по официальным таблицам состава, сложные блюда оценивает ИИ – погрешность <span class="nb">15–25%</span>. Поэтому важнее среднее за неделю, чем один день.</p>
-      </div>
-      <div class="qa">
-        <h3>Нужно ли взвешивать еду?</h3>
-        <p>Нет: достаточно написать «тарелка борща» – порцию бот оценит сам. Если вес известен, назови его: названные граммы важнее оценки.</p>
-      </div>
-      <div class="qa">
-        <h3>Это бесплатно?</h3>
-        <p>Пока да: бесплатно и без рекламы, начать можно сразу. Бот работает на бесплатных нейросетях, поэтому иногда думает секунд двадцать.</p>
-      </div>
-      <div class="qa">
-        <h3>Можно ли выгрузить данные?</h3>
-        <p>Да: команда /export присылает таблицу за 30 дней, а на iPhone день переносится в приложение «Здоровье». Удалить всё – команда /delete_me.</p>
-      </div>
-      <div class="qa">
-        <h3>Это медицинский сервис?</h3>
-        <p>Нет: бот оценивает, что пришло с едой, а не что происходит в организме. Диагнозов он не ставит, добавки и дозировки не назначает.</p>
-      </div>
-      <div class="qa">
-        <h3>Какой бот в Telegram считает витамины?</h3>
-        <p>Нутритон – в Telegram «Ну тритон», @nu_triton_bot. Это дневник питания, который считает не только калории, но и витамины с минералами.</p>
-      </div>
+        <details class="qa"><summary>Как узнать, сколько витаминов и минералов в еде?</summary>
+          <p>Написать боту @nu_triton_bot в Telegram, что было на тарелке, – он покажет витамины и минералы в процентах от дневной нормы. Всего 25 нутриентов: 11 минералов, 13 витаминов и омега-3.</p></details>
+        <details class="qa" id="normy"><summary>По каким нормам считает бот?</summary>
+          <p>По официальным нормам 2021 года – <a href="https://legalacts.ru/doc/mr-2310253-21-231-gigiena-gigiena-pitanija-ratsionalnoe-pitanie-normy/" rel="noopener">МР 2.3.1.0253-21</a>; они опираются на рекомендации ВОЗ и ФАО и учитывают пол и вес. Проценты считает код, а не нейросеть: одна и та же еда всегда даёт один процент.</p></details>
+        <details class="qa"><summary>Насколько точные цифры?</summary>
+          <p>Это оценка. Простые продукты бот считает по официальным таблицам состава, сложные блюда оценивает ИИ – погрешность <span class="nb">15–25%</span>. Поэтому важнее среднее за неделю, чем один день.</p></details>
+        <details class="qa"><summary>Нужно ли взвешивать еду?</summary>
+          <p>Нет: достаточно написать «тарелка борща» – порцию бот оценит сам. Если вес известен, назови его: названные граммы важнее оценки.</p></details>
+        <details class="qa"><summary>Это бесплатно?</summary>
+          <p>Пока да: бесплатно и без рекламы, начать можно сразу. Бот работает на бесплатных нейросетях, поэтому иногда думает секунд двадцать.</p></details>
+        <details class="qa"><summary>Можно ли выгрузить данные?</summary>
+          <p>Да: команда /export присылает таблицу за 30 дней, а на iPhone день переносится в приложение «Здоровье». Удалить всё – команда /delete_me.</p></details>
+        <details class="qa"><summary>Это медицинский сервис?</summary>
+          <p>Нет: бот оценивает, что пришло с едой, а не что происходит в организме. Диагнозов он не ставит, добавки и дозировки не назначает.</p></details>
+        <details class="qa"><summary>Какой бот в Telegram считает витамины?</summary>
+          <p>Нутритон – в Telegram «Ну тритон», @nu_triton_bot. Это дневник питания, который считает не только калории, но и витамины с минералами.</p></details>
       </div>
     </div>
   </section>
@@ -527,35 +535,17 @@ h1 span { display: block; white-space: nowrap; color: var(--mint); }
 </main>
 
 <footer class="foot">
-  <div class="wrap foot-grid">
-    <div class="foot-brand">
-      <a class="brand" href="./"><img src="img/logo-120.webp" width="32" height="32" alt=""><span>Ну тритон <small>· дневник питания в&nbsp;Telegram</small></span></a>
-      <p>Считает калории, а&nbsp;ещё витамины и&nbsp;минералы. Подскажет, что съесть и&nbsp;что купить.</p>
-      <a class="foot-bot" data-bot href="https://t.me/nu_triton_bot?start=site">Открыть бота @nu_triton_bot&nbsp;→</a>
+  <div class="wrap foot-row">
+    <a class="brand" href="./"><img src="img/logo-120.webp" width="32" height="32" alt=""><span>Ну тритон <small>· @nu_triton_bot</small></span></a>
+    <div class="foot-nav">
+      <p><span>Соцсети</span><span class="ln"><a href="https://t.me/nu_triton">Telegram</a><a href="https://vk.ru/nu_triton">ВКонтакте</a><a href="https://www.youtube.com/@nu_triton">YouTube</a><a href="https://rutube.ru/channel/18177317">Rutube</a><a href="https://www.instagram.com/nu_triton_bot/">Instagram*</a><a href="https://www.threads.com/@nu_triton_bot">Threads*</a></span></p>
+      <p><span>Статьи</span><span class="ln"><a href="https://vc.ru/id6184921">vc.ru</a><a href="https://t-j.ru/user3826243/">Т–Ж</a><a href="https://dzen.ru/id/6afb2bf7be73b60e60acda76">Дзен</a><a href="https://dtf.ru/id3571939">DTF</a><a href="https://pikabu.ru/@user12417943">Пикабу</a></span></p>
     </div>
-    <nav class="foot-col" aria-label="Где ещё мы есть">
-      <h3>Где ещё мы есть</h3>
-      <ul class="social">
-        <li><a href="https://t.me/nu_triton">Telegram</a></li>
-        <li><a href="https://vk.ru/nu_triton">ВКонтакте</a></li>
-        <li><a href="https://www.youtube.com/@nu_triton">YouTube</a></li>
-        <li><a href="https://rutube.ru/channel/18177317">Rutube</a></li>
-        <li><a href="https://dzen.ru/id/6afb2bf7be73b60e60acda76">Дзен</a></li>
-      </ul>
-    </nav>
-    <nav class="foot-col" aria-label="Документы">
-      <h3>Документы</h3>
-      <ul class="docs">
-        <li><a href="privacy.html">Политика конфиденциальности</a></li>
-        <li><a href="terms.html">Условия использования</a></li>
-        <li><a href="https://vc.ru/life/3264397-kak-ya-vybral-imya-dlya-bota-dnevnika-pitaniya" rel="noopener">Почему «Ну тритон»&nbsp;– статья на&nbsp;vc.ru</a></li>
-        <li><a href="https://legalacts.ru/doc/mr-2310253-21-231-gigiena-gigiena-pitanija-ratsionalnoe-pitanie-normy/" rel="noopener">Нормы МР&nbsp;2.3.1.0253-21</a></li>
-      </ul>
-    </nav>
   </div>
   <div class="wrap foot-bottom">
-    <p><b>Нутритон (Ну тритон), @nu_triton_bot</b> – бот в Telegram: дневник питания, который считает витамины и минералы по официальным нормам на основе рекомендаций ВОЗ.</p>
-    <p>Не медицинский сервис: бот оценивает, что пришло с едой, и диагнозов не ставит.</p>
+    <p><a href="privacy.html">Конфиденциальность</a> · <a href="terms.html">Условия</a> · <a href="https://vc.ru/life/3264397-kak-ya-vybral-imya-dlya-bota-dnevnika-pitaniya" rel="noopener">Почему «Ну тритон»</a></p>
+    <p>Нутритон (Ну тритон)&nbsp;– дневник питания в&nbsp;Telegram. Не&nbsp;медицинский сервис: диагнозов не&nbsp;ставит.</p>
+    <p>* Instagram и&nbsp;Threads принадлежат Meta&nbsp;– организации, признанной в&nbsp;России экстремистской и&nbsp;запрещённой.</p>
   </div>
 </footer>
 <script>
