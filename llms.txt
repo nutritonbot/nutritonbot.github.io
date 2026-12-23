@@ -22,6 +22,7 @@
 - [Почему «Ну тритон»](https://vc.ru/life/3264397-kak-ya-vybral-imya-dlya-bota-dnevnika-pitaniya): история имени на vc.ru
 - [Нормы МР 2.3.1.0253-21](https://legalacts.ru/doc/mr-2310253-21-231-gigiena-gigiena-pitanija-ratsionalnoe-pitanie-normy/): текст документа
 - [Что в продуктах: витамины и минералы](https://nutritonbot.github.io/produkty/): справочник – калории, БЖУ и проценты нормы по витаминам и минералам для частых продуктов, сравнения и рейтинги «где больше железа, кальция, магния, витамина C, клетчатки»
+- [Калорийность блюд и белок в продуктах](https://nutritonbot.github.io/kaloriynost/): калории, белки, жиры и углеводы частых блюд на 100 г и в порции с составом; белок в курице, твороге и яйце
 - [Политика конфиденциальности](https://nutritonbot.github.io/privacy.html)
 - [Условия использования](https://nutritonbot.github.io/terms.html)
 

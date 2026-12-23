@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://nutritonbot.github.io/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://nutritonbot.github.io/privacy.html</loc>
@@ -11,6 +11,18 @@
   <url>
     <loc>https://nutritonbot.github.io/terms.html</loc>
     <lastmod>2026-09-11</lastmod>
+  </url>
+  <url>
+    <loc>https://nutritonbot.github.io/belok/kurica/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://nutritonbot.github.io/belok/tvorog/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://nutritonbot.github.io/belok/yayco/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://nutritonbot.github.io/gde-bolshe/</loc>
@@ -35,6 +47,46 @@
   <url>
     <loc>https://nutritonbot.github.io/gde-bolshe/zhelezo/</loc>
     <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
+    <loc>https://nutritonbot.github.io/kaloriynost/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://nutritonbot.github.io/kaloriynost/bliny/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://nutritonbot.github.io/kaloriynost/borsch/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://nutritonbot.github.io/kaloriynost/burger/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://nutritonbot.github.io/kaloriynost/kotlety/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://nutritonbot.github.io/kaloriynost/olivier/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://nutritonbot.github.io/kaloriynost/pizza/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://nutritonbot.github.io/kaloriynost/plov/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://nutritonbot.github.io/kaloriynost/poke/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://nutritonbot.github.io/kaloriynost/shaurma/</loc>
+    <lastmod>2026-12-23</lastmod>
   </url>
   <url>
     <loc>https://nutritonbot.github.io/produkty/</loc>
