@@ -250,6 +250,8 @@ h1 span { display: block; }
 .tg img { justify-self: end; width: 34px; height: 34px; border-radius: 50%; }
 .chat { display: grid; gap: 8px; padding: 12px 10px 14px; font-size: 12.8px; line-height: 1.4; }
 .msg { max-width: 88%; padding: 7px 10px 6px; border-radius: 15px; }
+.keys { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 96%; margin-top: -4px; }
+.keys span { padding: 7px 4px; border-radius: 9px; background: #2b3a4a; text-align: center; font-size: 12.5px; font-weight: 600; }
 .msg.out { justify-self: end; background: #2b5278; border-bottom-right-radius: 5px; }
 .msg.in { justify-self: start; max-width: 96%; background: #182533; border-bottom-left-radius: 5px; }
 .msg p + p { margin-top: 7px; }
@@ -422,23 +424,22 @@ h1 span { display: block; }
   <section class="sec" aria-labelledby="tg">
     <div class="wrap center">
       <h2 id="tg">Так это выглядит в&nbsp;Telegram</h2>
-      <p class="lead">Пишешь как другу&nbsp;– бот отвечает карточкой: продукты с&nbsp;граммами, калории и&nbsp;всё, что кроме них.</p>
+      <p class="lead">Пишешь как другу&nbsp;– бот отвечает короткой карточкой: что съедено, калории и&nbsp;белок, что это дало и&nbsp;чего сегодня ещё не&nbsp;было.</p>
       <div class="stage">
-        <div class="stk-top" aria-hidden="true"><p class="stk"><b>370&nbsp;ккал</b><span>и&nbsp;19&nbsp;г белка</span></p><p class="stk"><b>83%</b><span>нормы B12 за&nbsp;завтрак</span></p></div>
+        <div class="stk-top" aria-hidden="true"><p class="stk"><b>420&nbsp;ккал</b><span>и&nbsp;19&nbsp;г белка</span></p><p class="stk"><b>3 из&nbsp;5</b><span>групп еды уже за&nbsp;день</span></p></div>
         <div class="phone"><i class="pwr" aria-hidden="true"></i><div class="screen">
           <div class="status" aria-hidden="true"><span>9:05</span><span class="ic"><svg width="17" height="11" viewBox="0 0 17 11"><rect y="7" width="3" height="4" rx="1" fill="#fff"/><rect x="4.5" y="5" width="3" height="6" rx="1" fill="#fff"/><rect x="9" y="2.5" width="3" height="8.5" rx="1" fill="#fff"/><rect x="13.5" width="3" height="11" rx="1" fill="#fff"/></svg><svg width="15" height="11" viewBox="0 0 15 11"><path fill="#fff" d="M7.5 2.1c2.2 0 4.2.8 5.7 2.2l1.2-1.2A9.9 9.9 0 0 0 7.5.4C4.8.4 2.4 1.4.6 3.1l1.2 1.2c1.5-1.4 3.5-2.2 5.7-2.2Zm0 3.4c1.3 0 2.5.5 3.4 1.3l1.2-1.2a6.6 6.6 0 0 0-4.6-1.9c-1.8 0-3.4.7-4.6 1.9l1.2 1.2c.9-.8 2.1-1.3 3.4-1.3Zm0 3.3c-.5 0-.9.2-1.2.5l1.2 1.3 1.2-1.3c-.3-.3-.7-.5-1.2-.5Z"/></svg><svg width="25" height="12" viewBox="0 0 25 12"><rect x=".5" y=".5" width="21" height="11" rx="3" fill="none" stroke="#fff" stroke-opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="#fff"/><path d="M23 4v4c.8-.3 1.3-1.1 1.3-2S23.8 4.3 23 4Z" fill="#fff" fill-opacity=".45"/></svg></span></div>
           <div class="tg"><span class="back" aria-hidden="true"><svg width="11" height="18" viewBox="0 0 11 18"><path d="M9 2 2 9l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Чаты</span><div class="who"><b>Ну тритон</b><span>бот</span></div><img src="img/logo-120.webp" width="34" height="34" alt=""></div>
           <div class="chat">
             <p class="msg out">на завтрак два бутерброда с&nbsp;сёмгой и&nbsp;сливочным сыром<time>09:05</time></p>
             <div class="msg in">
-              <p>Сёмга со&nbsp;сливочным сыром на&nbsp;завтрак&nbsp;– это всегда маленькое торжество вкуса. Отличный старт выходного дня.</p>
-              <p>🍳 Что съедено на&nbsp;завтрак</p>
-              <p>• Хлеб ~60&nbsp;г<br>• Сливочный сыр ~40&nbsp;г<br>• Сёмга слабосолёная ~60&nbsp;г<br>всего ~160&nbsp;г · порция на&nbsp;глаз</p>
-              <p><span class="hl">🔥 370&nbsp;ккал · Б&nbsp;19&nbsp;г · Ж&nbsp;22&nbsp;г · У&nbsp;26&nbsp;г<span class="stk l" aria-hidden="true"><b>370&nbsp;ккал</b><span>и&nbsp;19&nbsp;г белка</span></span></span>🌾 Клетчатка 2,5&nbsp;г · 🧂 Соль 1,6&nbsp;г</p>
-              <p>▣ эта еда · кубик&nbsp;– 10% нормы<br><span class="hl"><i class="cb" style="--n:8"></i>B12 · 83%<span class="stk r" aria-hidden="true"><b>83%</b><span>нормы B12 за&nbsp;один завтрак</span></span></span><i class="cb" style="--n:5"></i>Омега-3 · 54%<br><i class="cb" style="--n:3"></i>Витамин D · 36%</p>
-              <p>✨ Астаксантин из&nbsp;лосося</p>
-              <p>Завтрак дал больше половины дневной нормы витамина B12&nbsp;– заметная доля для одного приёма.<time>09:05</time></p>
+              <p>Сёмга и&nbsp;сливочный сыр на&nbsp;завтрак. Успели поесть до&nbsp;дел 🙂</p>
+              <p>🍳 Завтрак: два бутерброда с&nbsp;сёмгой и&nbsp;сливочным сыром ~200&nbsp;г</p>
+              <p><span class="hl">🔥 420&nbsp;ккал · белок 19&nbsp;г<span class="stk l" aria-hidden="true"><b>420&nbsp;ккал</b><span>и&nbsp;19&nbsp;г белка</span></span></span>Дал больше половины витамина D за&nbsp;день, он помогает усвоить кальций</p>
+              <p><span class="hl">🎯 День: 🥖🐟🥛&nbsp;– 3&nbsp;группы из&nbsp;5<span class="stk r" aria-hidden="true"><b>3 из&nbsp;5</b><span>групп еды уже за&nbsp;день</span></span></span>Ещё две группы, и&nbsp;день собран: мандарины и&nbsp;тыква.</p>
+              <p>Группы&nbsp;– это крупы, мясо и&nbsp;рыба, овощи, фрукты, молочное и&nbsp;ещё пять. Пять разных за&nbsp;день&nbsp;– и&nbsp;день собран.<time>09:05</time></p>
             </div>
+            <div class="keys" aria-hidden="true"><span>✏️ Поправить</span><span>🔬 Подробнее</span></div>
           </div>
           <div class="input" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24"><path d="M16.5 6.5 8.4 14.6a2 2 0 0 0 2.8 2.8l8.1-8.1a4 4 0 0 0-5.7-5.7l-8.3 8.3a6 6 0 0 0 8.5 8.5l6.4-6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="field">Сообщение</span><svg width="20" height="22" viewBox="0 0 20 24"><rect x="6" y="1.5" width="8" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 11a7.5 7.5 0 0 0 15 0M10 18.5V22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></div>
         </div></div>
